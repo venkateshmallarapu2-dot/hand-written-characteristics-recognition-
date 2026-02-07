@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Character Recognition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span class="user-icon">👤</span>
+                    <span class="user-name" id="userName">Guest</span>
+                    <button class="btn-logout" id="logoutBtn" onclick="handleLogout()">🚪 Logout</button>
+                </div>
+            </div>
+            <h1>✍️ Handwritten Character Recognition</h1>
+            <p>Draw a digit (0-9) or letter (A-Z, a-z) in the canvas below</p>
+        </header>
+
+        <main>
+            <div class="canvas-container">
+                <canvas id="drawingCanvas" width="280" height="280"></canvas>
+            </div>
+
+            <div class="controls">
+                <button id="clearBtn" class="btn btn-secondary">🗑️ Clear</button>
+                <button id="predictBtn" class="btn btn-primary">🔍 Recognize</button>
+            </div>
+
+            <div class="results" id="results">
+                <div class="prediction-main" id="predictionMain">
+                    <div class="prediction-label">Draw something to start</div>
+                </div>
+                
+                <div class="top-predictions" id="topPredictions">
+                    <h3>Top 5 Predictions</h3>
+                    <div id="top5List"></div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>📊 Model Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Architecture:</span>
+                        <span class="info-value">CNN (3 Conv Layers)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Dataset:</span>
+                        <span class="info-value">EMNIST (814,255 samples)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Classes:</span>
+                        <span class="info-value">62 (0-9, A-Z, a-z)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Accuracy:</span>
+                        <span class="info-value">~92%+</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with TensorFlow, Keras & Flask | <span id="apiStatus">🔴 API Disconnected</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

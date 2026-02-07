@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Backend Connection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .info { color: blue; }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover { background: #45a049; }
+        pre {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Backend Connection Test</h1>
+    
+    <div class="test-box">
+        <h2>Test 1: API Status</h2>
+        <button onclick="testAPI()">Test API Connection</button>
+        <div id="apiResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 2: Health Check</h2>
+        <button onclick="testHealth()">Test Health Endpoint</button>
+        <div id="healthResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 3: Prediction Test</h2>
+        <button onclick="testPrediction()">Test Prediction Endpoint</button>
+        <div id="predictionResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 4: CORS Test</h2>
+        <button onclick="testCORS()">Test CORS Headers</button>
+        <div id="corsResult"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+
+        async function testAPI() {
+            const result = document.getElementById('apiResult');
+            result.innerHTML = '<p class="info">Testing...</p>';
+            
+            try {
+                const response = await fetch(`${API_URL}/api`);
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <p class="success">✅ API Connected!</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <p class="error">❌ Connection Failed!</p>
+                    <p>Error: ${error.message}</p>
+                    <p>Make sure the backend is running on port 5000</p>
+                `;
+            }
+        }
+
+        async function testHealth() {
+            const result = document.getElementById('healthResult');
+            result.innerHTML = '<p class="info">Testing...</p>';
+            
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <p class="success">✅ Health Check Passed!</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <p class="error">❌ Health Check Failed!</p>
+                    <p>Error: ${error.message}</p>
+                `;
+            }
+        }
+
+        async function testPrediction() {
+            const result = document.getElementById('predictionResult');
+            result.innerHTML = '<p class="info">Testing prediction with dummy image...</p>';
+            
+            // Create a simple dummy base64 image (1x1 white pixel PNG)
+            const dummyImage = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==';
+            
+            try {
+                const response = await fetch(`${API_URL}/predict`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ image: dummyImage })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    result.innerHTML = `
+                        <p class="success">✅ Prediction Endpoint Working!</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <p class="error">⚠️ Prediction returned error</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                result.innerHTML = `
+                    <p class="error">❌ Prediction Failed!</p>
+                    <p>Error: ${error.message}</p>
+                `;
+            }
+        }
+
+        async function testCORS() {
+            const result = document.getElementById('corsResult');
+            result.innerHTML = '<p class="info">Testing CORS...</p>';
+            
+            try {
+                const response = await fetch(`${API_URL}/api`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                const corsHeader = response.headers.get('Access-Control-Allow-Origin');
+                
+                result.innerHTML = `
+                    <p class="success">✅ CORS Headers Present!</p>
+                    <p>Access-Control-Allow-Origin: ${corsHeader || 'Not set'}</p>
+                    <p>Status: ${response.status}</p>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <p class="error">❌ CORS Test Failed!</p>
+                    <p>Error: ${error.message}</p>
+                `;
+            }
+        }
+
+        // Auto-run tests on page load
+        window.onload = function() {
+            console.log('Running automatic tests...');
+            setTimeout(testAPI, 500);
+            setTimeout(testHealth, 1000);
+        };
+    </script>
+</body>
+</html>

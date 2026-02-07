@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Character Recognition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .status-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 16px;
+        }
+        .success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+        }
+        .error {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 2px solid #17a2b8;
+            color: #0c5460;
+        }
+        .status-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .json-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .next-steps {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .next-steps h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .next-steps ol {
+            margin-left: 20px;
+        }
+        .next-steps li {
+            margin: 8px 0;
+            color: #333;
+        }
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 API Status Check</h1>
+        
+        <div id="statusContainer">
+            <div class="status-box info">
+                <div class="status-title">⏳ Checking API...</div>
+                <p>Please wait while we test the connection...</p>
+            </div>
+        </div>
+
+        <button onclick="checkAPI()">🔄 Refresh Status</button>
+
+        <div class="next-steps">
+            <h3>📋 What This Means:</h3>
+            <ol>
+                <li><strong>API Running:</strong> ✅ Backend server is working</li>
+                <li><strong>Model Not Loaded:</strong> ⚠️ TensorFlow not installed yet</li>
+                <li><strong>Next Step:</strong> Install TensorFlow and train the model</li>
+            </ol>
+            <p style="margin-top: 15px;">
+                <a href="index.html">→ Go to Main Interface</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        async function checkAPI() {
+            const container = document.getElementById('statusContainer');
+            
+            try {
+                // Test main endpoint
+                const response = await fetch('http://localhost:5000/');
+                const data = await response.json();
+                
+                let html = '';
+                
+                // API Status
+                if (data.status === 'running') {
+                    html += `
+                        <div class="status-box success">
+                            <div class="status-title">✅ API is Running!</div>
+                            <p>Backend server is working correctly at http://localhost:5000</p>
+                        </div>
+                    `;
+                }
+                
+                // Model Status
+                if (data.model_loaded === false) {
+                    html += `
+                        <div class="status-box warning">
+                            <div class="status-title">⚠️ Model Not Loaded</div>
+                            <p>TensorFlow is not installed or model hasn't been trained yet.</p>
+                            <p style="margin-top: 10px;"><strong>To fix:</strong></p>
+                            <ol style="margin-left: 20px; margin-top: 5px;">
+                                <li>Install TensorFlow: <code>pip install tensorflow==2.16.1</code></li>
+                                <li>Train model: <code>python train_simple.py</code></li>
+                                <li>Restart backend: <code>python backend/app.py</code></li>
+                            </ol>
+                        </div>
+                    `;
+                } else if (data.model_loaded === true) {
+                    html += `
+                        <div class="status-box success">
+                            <div class="status-title">✅ Model Loaded!</div>
+                            <p>Everything is ready! You can start recognizing characters.</p>
+                        </div>
+                    `;
+                }
+                
+                // Show raw response
+                html += `
+                    <div class="status-box info">
+                        <div class="status-title">📡 API Response:</div>
+                        <div class="json-display">${JSON.stringify(data, null, 2)}</div>
+                    </div>
+                `;
+                
+                container.innerHTML = html;
+                
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="status-box error">
+                        <div class="status-title">❌ Connection Failed</div>
+                        <p>Cannot connect to backend server.</p>
+                        <p style="margin-top: 10px;"><strong>Make sure:</strong></p>
+                        <ol style="margin-left: 20px; margin-top: 5px;">
+                            <li>Backend is running: <code>python backend/app.py</code></li>
+                            <li>Server is on port 5000</li>
+                            <li>No firewall blocking the connection</li>
+                        </ol>
+                        <div class="json-display">Error: ${error.message}</div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Check on page load
+        checkAPI();
+    </script>
+</body>
+</html>

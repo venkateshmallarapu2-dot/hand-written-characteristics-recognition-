@@ -1,0 +1,159 @@
+╔════════════════════════════════════════════════════════════╗
+║              TROUBLESHOOTING GUIDE                         ║
+╚════════════════════════════════════════════════════════════╝
+
+❌ ERROR: "Make sure the backend is running"
+
+✅ SOLUTION:
+
+   The backend server needs to be running first!
+
+════════════════════════════════════════════════════════════
+
+🚀 HOW TO START BACKEND:
+
+   METHOD 1 (Easiest):
+   → Double-click: START_SERVER.bat
+   → Keep the window open!
+   
+   METHOD 2 (Command Line):
+   → Open Command Prompt
+   → Run: python backend\app.py
+   → Keep the window open!
+   
+   METHOD 3 (Test Server):
+   → Run: python test_server.py
+   → Keep the window open!
+
+════════════════════════════════════════════════════════════
+
+✅ BACKEND IS RUNNING WHEN YOU SEE:
+
+   🚀 Starting Flask server...
+   ❌ Error loading model: No module named 'tensorflow.python'
+   (This is OK - TensorFlow not installed yet)
+   🌐 API available at http://localhost:5000
+   * Running on http://127.0.0.1:5000
+   
+   ⚠️  Keep this window OPEN!
+
+════════════════════════════════════════════════════════════
+
+📋 STEP-BY-STEP FIX:
+
+   1. Open Command Prompt
+   
+   2. Navigate to project:
+      cd "C:\Users\venka\OneDrive\Documents\New folder"
+   
+   3. Start backend:
+      python backend\app.py
+   
+   4. You should see:
+      "* Running on http://127.0.0.1:5000"
+   
+   5. Keep this window OPEN
+   
+   6. Open NEW browser window
+   
+   7. Go to: http://localhost:5000
+   
+   8. You'll see the drawing canvas! ✅
+
+════════════════════════════════════════════════════════════
+
+⚠️  COMMON MISTAKES:
+
+   ❌ Closing the command window
+      → Backend stops running!
+      → Keep it open!
+   
+   ❌ Not waiting for server to start
+      → Wait for "Running on..." message
+   
+   ❌ Wrong URL
+      → Use: http://localhost:5000
+      → Not: file:///...
+
+════════════════════════════════════════════════════════════
+
+🔍 CHECK IF BACKEND IS RUNNING:
+
+   Open browser and go to:
+   http://localhost:5000/api
+   
+   If you see JSON like:
+   {"status": "running", "message": "..."}
+   
+   ✅ Backend is running!
+   
+   If you see "Can't connect" or error:
+   ❌ Backend is NOT running - start it!
+
+════════════════════════════════════════════════════════════
+
+🎯 CORRECT WORKFLOW:
+
+   1. START BACKEND (keep window open)
+      → python backend\app.py
+   
+   2. WAIT for "Running on..." message
+   
+   3. OPEN BROWSER
+      → http://localhost:5000
+   
+   4. START DRAWING
+      → Canvas appears
+      → Draw something
+      → Click "Recognize"
+
+════════════════════════════════════════════════════════════
+
+💡 PRO TIP:
+
+   Use START_SERVER.bat - it does everything automatically!
+   
+   Just double-click it and wait for browser to open.
+
+════════════════════════════════════════════════════════════
+
+🔧 OTHER ISSUES:
+
+   Problem: "Port 5000 already in use"
+   Solution: 
+   → Close other Python processes
+   → Or restart computer
+   → Or change port in backend/app.py
+   
+   Problem: "Module not found"
+   Solution:
+   → pip install flask flask-cors
+   
+   Problem: Still not working
+   Solution:
+   → Try: python test_server.py
+   → This is a simpler version
+
+════════════════════════════════════════════════════════════
+
+📞 QUICK CHECK:
+
+   ✅ Backend running? (Command window open)
+   ✅ See "Running on..." message?
+   ✅ Using correct URL? (http://localhost:5000)
+   ✅ Browser window open?
+
+════════════════════════════════════════════════════════════
+
+🎉 WHEN IT WORKS:
+
+   You'll see:
+   ✍️ Handwritten Character Recognition
+   🎨 White drawing canvas
+   🗑️ Clear button
+   🔍 Recognize button
+   🟢 "API Connected" (green)
+
+════════════════════════════════════════════════════════════
+
+Need more help? Read: HOW_TO_RUN.txt
